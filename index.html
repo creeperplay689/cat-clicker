@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мем Кот Кликер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-pattern pattern-cat" id="bg-pattern"></div>
+
+  <!-- Левое меню -->
+  <div class="panel panel-left">
+    <h2>Магазин Лапок</h2>
+
+    <div class="shop-tabs">
+      <button class="shop-tab-btn active" id="tab-upgrades" onclick="switchShopTab('upgrades')">⚡ Улучшения</button>
+      <button class="shop-tab-btn" id="tab-style" onclick="switchShopTab('style')">🎨 Стиль</button>
+    </div>
+
+    <div class="shop-list" id="view-upgrades">
+      <button class="btn" id="btn-click-1" onclick="buyUpgrade('click1')">
+        <span class="btn-title">🐾 Вкусняшка (+1 за клик)</span>
+        <span class="btn-desc" id="cost-click1">Цена: 10 мур-очков</span>
+      </button>
+
+      <button class="btn" id="btn-click-5" onclick="buyUpgrade('click5')">
+        <span class="btn-title">🐟 Золотая рыбка (+5 за клик)</span>
+        <span class="btn-desc" id="cost-click5">Цена: 100 мур-очков</span>
+      </button>
+
+      <button class="btn" id="btn-auto-1" onclick="buyUpgrade('auto1')">
+        <span class="btn-title">🧶 Авто-клубок (+1 в сек)</span>
+        <span class="btn-desc" id="cost-auto1">Цена: 50 мур-очков</span>
+      </button>
+
+      <button class="btn" id="btn-auto-5" onclick="buyUpgrade('auto5')">
+        <span class="btn-title">🌿 Кошачья мята (+5 в сек)</span>
+        <span class="btn-desc" id="cost-auto5">Цена: 250 мур-очков</span>
+      </button>
+
+      <button class="btn" id="btn-next-cat" onclick="unlockNextCat()">
+        <span class="btn-title">🐱 Открыть нового кота</span>
+        <span class="btn-desc" id="cost-cat">Цена: 100 мур-очков</span>
+      </button>
+    </div>
+
+    <div class="shop-list" id="view-style" style="display: none;">
+      <div class="sub-label">Цвет фона:</div>
+      <div id="colors-list" class="sub-list"></div>
+
+      <div class="sub-label">Иконки на фоне:</div>
+      <div id="icons-list" class="sub-list"></div>
+    </div>
+
+    <div class="cat-box">
+      <div class="cat-box-title">Выбор кота:</div>
+      <div class="cat-selector" id="cat-tabs"></div>
+    </div>
+  </div>
+
+  <!-- Центр -->
+  <div class="center-stage">
+    <div class="cat-name" id="cat-title">oiia cat</div>
+    <div class="cat-wrapper" id="click-area">
+      <img id="cat-img" src="1.jpg" alt="Кот">
+    </div>
+  </div>
+
+  <!-- Правое меню -->
+  <div class="panel panel-right">
+    <h2>Статистика</h2>
+
+    <div class="stat-card">
+      <div class="stat-label">Мур-очки (баланс)</div>
+      <div class="stat-value" id="stat-score">0</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Сила клика</div>
+      <div class="stat-value" id="stat-power">1</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Авто-мурчание в сек</div>
+      <div class="stat-value" id="stat-cps">0</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Всего кликов</div>
+      <div class="stat-value" id="stat-clicks">0</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="stat-label" id="next-cat-label">До следующего кота: 100</div>
+      <div class="progress-bar-bg">
+        <div id="progress-fill"></div>
+      </div>
+      <button class="reset-btn" onclick="resetGame()">Сбросить сохранение</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
