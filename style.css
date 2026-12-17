@@ -226,7 +226,7 @@ h2 {
 
 .progress-wrap { margin-top: auto; background: rgba(0,0,0,0.4); padding: 12px; border-radius: 12px; display: flex; flex-direction: column; }
 .progress-bar-bg { width: 100%; height: 12px; background: rgba(255,255,255,0.15); border-radius: 6px; overflow: hidden; margin-top: 8px; }
-#progress-fill { height: 100%; width: 0%; background: var(--accent-color); transition: width 0.2s ease; }
+#progress-fill, #mob-progress-fill { height: 100%; width: 0%; background: var(--accent-color); transition: width 0.2s ease; }
 
 .reset-btn {
   background: transparent;
@@ -239,3 +239,147 @@ h2 {
   margin-top: 10px;
 }
 .reset-btn:hover { color: #fff; border-color: #ff6b6b; }
+/* Скрываем мобильные элементы на ПК */
+.mobile-progress, .mobile-nav {
+  display: none;
+}
+
+* {
+  touch-action: manipulation;
+}
+
+/* Мобильный интерфейс (экраны меньше 900px) */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 15px 15px 75px 15px;
+  }
+
+  /* Кот всегда стоит крупно по центру и не двигается */
+  .center-stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+  }
+
+  .cat-name {
+    font-size: 24px;
+    padding: 6px 22px;
+  }
+
+  .cat-wrapper {
+    width: 260px;
+    height: 260px;
+  }
+
+  .mobile-progress {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Выдвижные шторки снизу поверх кота */
+  .panel {
+    position: fixed;
+    left: 50%;
+    bottom: 62px; /* Ровно над нижними кнопками */
+    width: 100%;
+    max-width: 500px;
+    height: 68dvh;
+    margin: 0 !important;
+    border-radius: 24px 24px 0 0;
+    background: rgba(15, 15, 15, 0.92);
+    backdrop-filter: blur(14px);
+    z-index: 15;
+    padding: 16px;
+    
+    /* По умолчанию обе панели спрятаны вниз за экран */
+    transform: translate(-50%, 110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s ease;
+  }
+
+  /* Когда открыт Магазин */
+  body.mob-shop-open .panel-left {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Когда открыта Статистика */
+  body.mob-stats-open .panel-right {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .panel h2 {
+    font-size: 17px;
+    padding-bottom: 6px;
+  }
+
+  /* Прячем дубликат шкалы внутри статистики на телефоне (кнопка сброса остается) */
+  .panel-right .progress-wrap .stat-label,
+  .panel-right .progress-wrap .progress-bar-bg {
+    display: none;
+  }
+
+  .panel-right .progress-wrap {
+    background: transparent;
+    padding: 0;
+    margin-top: auto;
+  }
+
+  .reset-btn {
+    margin-top: 0;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  /* Нижняя панель с двумя кнопками */
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 62px;
+    background: rgba(0, 0, 0, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px 12px;
+    gap: 10px;
+    z-index: 25;
+  }
+
+  .mob-nav-btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .mob-nav-btn.active {
+    background: var(--accent-color);
+    color: #000;
+  }
+}

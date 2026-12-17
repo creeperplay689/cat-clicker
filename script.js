@@ -253,6 +253,8 @@ function updateUI() {
     btnNextCat.disabled = state.score < nextCost;
     nextLabel.textContent = `До кота «${cats[state.unlockedIndex + 1].name}»: ${nextCost}`;
     progressFill.style.width = Math.min(100, (state.score / nextCost) * 100) + "%";
+    document.getElementById("mob-next-cat-label").textContent = nextLabel.textContent;
+    document.getElementById("mob-progress-fill").style.width = progressFill.style.width;
   } else {
     document.getElementById("cost-cat").textContent = "Все коты открыты!";
     btnNextCat.disabled = true;
@@ -273,3 +275,16 @@ updateUI();
 }, 1000);
 applyTheme();
 selectCat(state.currentCatIndex);
+function switchMobilePanel(panel) {
+  const isShop = panel === "shop";
+  const alreadyOpen = document.body.classList.contains(isShop ? "mob-shop-open" : "mob-stats-open");
+
+  document.body.classList.remove("mob-shop-open", "mob-stats-open");
+  document.getElementById("nav-shop").classList.remove("active");
+  document.getElementById("nav-stats").classList.remove("active");
+
+  if (!alreadyOpen) {
+    document.body.classList.add(isShop ? "mob-shop-open" : "mob-stats-open");
+    document.getElementById(isShop ? "nav-shop" : "nav-stats").classList.add("active");
+  }
+}

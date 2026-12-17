@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Мем Кот Кликер</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -66,8 +66,13 @@
     <div class="cat-wrapper" id="click-area">
       <img id="cat-img" src="1.jpg" alt="Кот">
     </div>
+ <div class="mobile-progress">
+      <div class="stat-label" id="mob-next-cat-label">До следующего кота: 100</div>
+      <div class="progress-bar-bg">
+        <div id="mob-progress-fill"></div>
+      </div>
+    </div>
   </div>
-
   <!-- Правое меню -->
   <div class="panel panel-right">
     <h2>Статистика</h2>
@@ -101,6 +106,10 @@
     </div>
   </div>
 
+  <div class="mobile-nav">
+    <button class="mob-nav-btn" id="nav-shop" onclick="switchMobilePanel('shop')">🛒 Магазин</button>
+    <button class="mob-nav-btn" id="nav-stats" onclick="switchMobilePanel('stats')">📊 Статистика</button>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
