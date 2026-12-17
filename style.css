@@ -23,6 +23,22 @@ body {
   transition: background-color 0.5s ease;
 }
 
+/* Финальный космический фон плитками для Nyan Cat */
+body.nyan-space-bg {
+  background-image: url("nyan-bg.gif");
+  background-size: 260px auto; /* Размер одной плитки космоса, можно менять */
+  background-repeat: repeat;
+  image-rendering: pixelated; /* Чтобы пиксели оставались четкими, а не мыльными */
+}
+
+body.nyan-space-bg .bg-pattern {
+  display: none;
+}
+
+body.nyan-space-bg .bg-pattern {
+  display: none;
+}
+
 .bg-pattern {
   position: fixed;
   top: -110px;
@@ -165,9 +181,16 @@ h2 {
 
 .cat-box { margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.15); }
 .cat-box-title { font-size: 12px; color: #ccc; margin-bottom: 6px; text-align: center; }
-.cat-selector { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.cat-selector {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
 
 .cat-tab {
+  flex: 0 0 42px; /* Фиксированная ширина кнопки, чтобы не сжимались */
   background: rgba(255,255,255,0.15);
   border: none;
   color: #fff;
@@ -175,6 +198,22 @@ h2 {
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
+}
+
+.cat-selector::-webkit-scrollbar {
+  height: 5px;
+}
+
+.cat-selector::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+.cat-selector::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+}
+
 }
 .cat-tab.active { background: var(--accent-color); color: #000; }
 .cat-tab.locked { opacity: 0.3; cursor: not-allowed; }
@@ -240,10 +279,45 @@ h2 {
 }
 .reset-btn:hover { color: #fff; border-color: #ff6b6b; }
 /* Скрываем мобильные элементы на ПК */
-.mobile-progress, .mobile-nav {
+ .mobile-nav {
   display: none;
 }
+.cat-progress-box {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
 
+.buy-cat-btn {
+  background: var(--accent-color);
+  color: #000;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.buy-cat-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.buy-cat-btn:disabled {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.45);
+  cursor: not-allowed;
+}
 * {
   touch-action: manipulation;
 }
@@ -281,15 +355,9 @@ h2 {
     height: 260px;
   }
 
-  .mobile-progress {
-    display: block;
-    width: 100%;
-    max-width: 340px;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(6px);
-    padding: 10px 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    .cat-progress-box {
+    order: -1;
+    padding: 10px 12px;
   }
 
   /* Выдвижные шторки снизу поверх кота */

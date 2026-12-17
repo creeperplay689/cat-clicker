@@ -3,14 +3,21 @@ const cats = [
   { name: "cool cat", img: "2.jpg", sound: "2.mp3", freq: 380, unlockCost: 200 },
   { name: "beluga cat", img: "3.jpg", sound: "3.mp3", freq: 440, unlockCost: 1000 },
   { name: "clapping cat", img: "4.jpg", sound: "4.mp3", freq: 520, unlockCost: 5000 },
-  { name: "mittens cat", img: "5.jpg", sound: "5.mp3", freq: 600, unlockCost: 20000 }
+  { name: "mittens cat", img: "5.jpg", sound: "5.mp3", freq: 600, unlockCost: 20000 },
+  // Новые котики:
+  { name: "angry cat", img: "6.jpg", sound: "6.mp3", unlockCost: 40000 },
+  { name: "banana cat", img: "7.jpg", sound: "7.mp3", unlockCost: 100000 },
+  { name: "maxwell cat", img: "8.jpg", sound: "8.mp3", unlockCost: 150000 },
+  { name: "silly cat", img: "9.jpg", sound: "9.mp3", unlockCost: 300000 },
+  { name: "nyan cat", img: "10.gif", sound: "10.mp3", unlockCost: 500000 }
 ];
 
 const bgColors = [
   { id: "orange", name: "🍊 Классический оранжевый", hex: "#ff7b00", cost: 0 },
   { id: "purple", name: "🔮 Фиолетовый неон", hex: "#7b2cbf", cost: 300 },
   { id: "mint", name: "🌿 Мятный чилл", hex: "#2a9d8f", cost: 800 },
-  { id: "night", name: "🌌 Ночной космос", hex: "#1d3557", cost: 2000 }
+  { id: "night", name: "🌌 Ночной космос", hex: "#1d3557", cost: 2000 },
+   { id: "nyan-space", name: "🌈 Космос Nyan Cat", hex: "#003366", cost: 0, secret: true }
 ];
 
 const bgIcons = [
@@ -25,7 +32,16 @@ let state = {
   totalClicks: 0,
   clickPower: 1,
   autoCps: 0,
-  costs: { click1: 10, click5: 100, auto1: 50, auto5: 250 },
+   costs: {
+    click1: 10,
+    auto1: 50,
+    click5: 100,
+    auto5: 250,
+    click25: 1000,
+    auto25: 2000,
+    click100: 8000,
+    auto100: 15000
+  },
   unlockedIndex: 0,
   currentCatIndex: 0,
   ownedColors: ["orange"],
@@ -36,7 +52,10 @@ let state = {
 
 const saved = localStorage.getItem("catClickerSave_v1");
 if (saved) {
-  try { state = { ...state, ...JSON.parse(saved) }; } catch (e) {}
+  try {
+    const parsed = JSON.parse(saved);
+    state = { ...state, ...parsed, costs: { ...state.costs, ...(parsed.costs || {}) } };
+  } catch (e) {}
 }
 
 function saveGame() {
@@ -57,11 +76,17 @@ function playCatSound() {
   audio.volume = 0.6;
   audio.play().catch(() => {
     if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    // Волна высоты звука по кругу: 0, 1, 2, 3, 4, 3, 2, 1, 0...
+    const cycle = state.currentCatIndex % 8;
+    const waveStep = cycle <= 4 ? cycle : 8 - cycle;
+    const currentFreq = 320 + waveStep * 60;
+
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(cat.freq, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(cat.freq * 1.4, audioCtx.currentTime + 0.08);
+    osc.frequency.setValueAtTime(currentFreq, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(currentFreq * 1.4, audioCtx.currentTime + 0.08);
     gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
     osc.connect(gain);
@@ -97,9 +122,10 @@ function spawnFloatingText(x, y, text) {
 
 function nextRoundPrice(current) {
   if (current < 50) return current + 10;
-  if (current < 200) return current + 25;
-  if (current < 1000) return Math.round((current * 1.35) / 50) * 50;
-  return Math.round((current * 1.35) / 100) * 100;
+  if (current < 250) return current + 25;
+  if (current < 1000) return Math.round((current * 1.25) / 50) * 50;
+  if (current < 10000) return Math.round((current * 1.25) / 100) * 100;
+  return Math.round((current * 1.25) / 500) * 500;
 }
 
 function buyUpgrade(type) {
@@ -108,8 +134,12 @@ function buyUpgrade(type) {
   state.score -= cost;
   if (type === "click1") state.clickPower += 1;
   if (type === "click5") state.clickPower += 5;
+  if (type === "click25") state.clickPower += 25;
+  if (type === "click100") state.clickPower += 100;
   if (type === "auto1") state.autoCps += 1;
   if (type === "auto5") state.autoCps += 5;
+  if (type === "auto25") state.autoCps += 25;
+  if (type === "auto100") state.autoCps += 100;
   state.costs[type] = nextRoundPrice(cost);
   saveGame();
   updateUI();
@@ -124,6 +154,11 @@ function unlockNextCat() {
       if (state.unlockedIndex === 4 && !state.ownedIcons.includes("pattern-chess")) {
         state.ownedIcons.push("pattern-chess");
         state.activeIcon = "pattern-chess";
+        applyTheme();
+      }
+      if (state.unlockedIndex === cats.length - 1 && !state.ownedColors.includes("nyan-space")) {
+        state.ownedColors.push("nyan-space");
+        state.activeColor = "nyan-space";
         applyTheme();
       }
       selectCat(state.unlockedIndex);
@@ -176,19 +211,28 @@ function buyOrSelectIcon(iconObj) {
 function applyTheme() {
   const colorObj = bgColors.find(c => c.id === state.activeColor) || bgColors[0];
   document.documentElement.style.setProperty("--bg-color", colorObj.hex);
+  document.body.classList.toggle("nyan-space-bg", state.activeColor === "nyan-space");
   document.getElementById("bg-pattern").className = "bg-pattern " + state.activeIcon;
 }
 
 function renderStyleShop() {
-  const colorsContainer = document.getElementById("colors-list");
+   const colorsContainer = document.getElementById("colors-list");
   colorsContainer.innerHTML = "";
   bgColors.forEach(c => {
+    const unlockedByCat = !c.secret || state.unlockedIndex >= cats.length - 1;
+    if (c.secret && unlockedByCat && !state.ownedColors.includes(c.id)) {
+      state.ownedColors.push(c.id);
+    }
     const owned = state.ownedColors.includes(c.id);
     const active = state.activeColor === c.id;
     const btn = document.createElement("button");
     btn.className = "btn" + (active ? " equipped" : "");
-    btn.disabled = !owned && state.score < c.cost;
-    btn.innerHTML = `<span class="btn-title">${c.name}</span><span class="btn-desc">${active ? "✅ Выбрано" : owned ? "Куплено (выбрать)" : "Цена: " + c.cost + " мур-очков"}</span>`;
+    btn.disabled = !unlockedByCat || (!owned && state.score < c.cost);
+
+    let descText = active ? "✅ Выбрано" : owned ? "Открыто (выбрать)" : `Цена: ${c.cost} мур-очков`;
+    if (!unlockedByCat) descText = "🔒 Открой 10-го кота (Nyan Cat)";
+
+    btn.innerHTML = `<span class="btn-title">${c.name}</span><span class="btn-desc">${descText}</span>`;
     btn.onclick = () => buyOrSelectColor(c);
     colorsContainer.appendChild(btn);
   });
@@ -233,30 +277,33 @@ function updateUI() {
   document.getElementById("stat-cps").textContent = state.autoCps;
   document.getElementById("stat-clicks").textContent = state.totalClicks;
 
-  document.getElementById("cost-click1").textContent = `Цена: ${state.costs.click1} мур-очков`;
-  document.getElementById("cost-click5").textContent = `Цена: ${state.costs.click5} мур-очков`;
-  document.getElementById("cost-auto1").textContent = `Цена: ${state.costs.auto1} мур-очков`;
-  document.getElementById("cost-auto5").textContent = `Цена: ${state.costs.auto5} мур-очков`;
+  const upgMap = [
+    ["click1", "btn-click-1", "cost-click1"],
+    ["auto1", "btn-auto-1", "cost-auto1"],
+    ["click5", "btn-click-5", "cost-click5"],
+    ["auto5", "btn-auto-5", "cost-auto5"],
+    ["click25", "btn-click-25", "cost-click25"],
+    ["auto25", "btn-auto-25", "cost-auto25"],
+    ["click100", "btn-click-100", "cost-click100"],
+    ["auto100", "btn-auto-100", "cost-auto100"]
+  ];
 
-  document.getElementById("btn-click-1").disabled = state.score < state.costs.click1;
-  document.getElementById("btn-click-5").disabled = state.score < state.costs.click5;
-  document.getElementById("btn-auto-1").disabled = state.score < state.costs.auto1;
-  document.getElementById("btn-auto-5").disabled = state.score < state.costs.auto5;
-
+  upgMap.forEach(([key, btnId, costId]) => {
+    document.getElementById(costId).textContent = `Цена: ${state.costs[key]} мур-очков`;
+    document.getElementById(btnId).disabled = state.score < state.costs[key];
+  });
   const btnNextCat = document.getElementById("btn-next-cat");
   const nextLabel = document.getElementById("next-cat-label");
   const progressFill = document.getElementById("progress-fill");
 
   if (state.unlockedIndex < cats.length - 1) {
-    const nextCost = cats[state.unlockedIndex + 1].unlockCost;
-    document.getElementById("cost-cat").textContent = `Цена: ${nextCost} мур-очков`;
-    btnNextCat.disabled = state.score < nextCost;
-    nextLabel.textContent = `До кота «${cats[state.unlockedIndex + 1].name}»: ${nextCost}`;
-    progressFill.style.width = Math.min(100, (state.score / nextCost) * 100) + "%";
-    document.getElementById("mob-next-cat-label").textContent = nextLabel.textContent;
-    document.getElementById("mob-progress-fill").style.width = progressFill.style.width;
+    const nextCat = cats[state.unlockedIndex + 1];
+    btnNextCat.textContent = `🐱 Открыть «${nextCat.name}» (${nextCat.unlockCost})`;
+    btnNextCat.disabled = state.score < nextCat.unlockCost;
+    nextLabel.textContent = `До кота «${nextCat.name}»: ${nextCat.unlockCost}`;
+    progressFill.style.width = Math.min(100, (state.score / nextCat.unlockCost) * 100) + "%";
   } else {
-    document.getElementById("cost-cat").textContent = "Все коты открыты!";
+    btnNextCat.textContent = "👑 Все коты открыты!";
     btnNextCat.disabled = true;
     nextLabel.textContent = "Максимальный уровень котиков!";
     progressFill.style.width = "100%";
@@ -288,3 +335,9 @@ function switchMobilePanel(panel) {
     document.getElementById(isShop ? "nav-shop" : "nav-stats").classList.add("active");
   }
 }
+// Прокрутка списка котов колесиком мыши
+const catTabsEl = document.getElementById("cat-tabs");
+catTabsEl.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  catTabsEl.scrollLeft += e.deltaY;
+});

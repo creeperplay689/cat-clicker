@@ -19,15 +19,10 @@
       <button class="shop-tab-btn" id="tab-style" onclick="switchShopTab('style')">🎨 Стиль</button>
     </div>
 
-    <div class="shop-list" id="view-upgrades">
+      <div class="shop-list" id="view-upgrades">
       <button class="btn" id="btn-click-1" onclick="buyUpgrade('click1')">
         <span class="btn-title">🐾 Вкусняшка (+1 за клик)</span>
         <span class="btn-desc" id="cost-click1">Цена: 10 мур-очков</span>
-      </button>
-
-      <button class="btn" id="btn-click-5" onclick="buyUpgrade('click5')">
-        <span class="btn-title">🐟 Золотая рыбка (+5 за клик)</span>
-        <span class="btn-desc" id="cost-click5">Цена: 100 мур-очков</span>
       </button>
 
       <button class="btn" id="btn-auto-1" onclick="buyUpgrade('auto1')">
@@ -35,14 +30,34 @@
         <span class="btn-desc" id="cost-auto1">Цена: 50 мур-очков</span>
       </button>
 
+      <button class="btn" id="btn-click-5" onclick="buyUpgrade('click5')">
+        <span class="btn-title">🐟 Золотая рыбка (+5 за клик)</span>
+        <span class="btn-desc" id="cost-click5">Цена: 100 мур-очков</span>
+      </button>
+
       <button class="btn" id="btn-auto-5" onclick="buyUpgrade('auto5')">
         <span class="btn-title">🌿 Кошачья мята (+5 в сек)</span>
         <span class="btn-desc" id="cost-auto5">Цена: 250 мур-очков</span>
       </button>
 
-      <button class="btn" id="btn-next-cat" onclick="unlockNextCat()">
-        <span class="btn-title">🐱 Открыть нового кота</span>
-        <span class="btn-desc" id="cost-cat">Цена: 100 мур-очков</span>
+      <button class="btn" id="btn-click-25" onclick="buyUpgrade('click25')">
+        <span class="btn-title">🍗 Сочный стейк (+25 за клик)</span>
+        <span class="btn-desc" id="cost-click25">Цена: 1000 мур-очков</span>
+      </button>
+
+      <button class="btn" id="btn-auto-25" onclick="buyUpgrade('auto25')">
+        <span class="btn-title">🤖 Робот-гладилка (+25 в сек)</span>
+        <span class="btn-desc" id="cost-auto25">Цена: 2000 мур-очков</span>
+      </button>
+
+      <button class="btn" id="btn-click-100" onclick="buyUpgrade('click100')">
+        <span class="btn-title">👑 Царский лосось (+100 за клик)</span>
+        <span class="btn-desc" id="cost-click100">Цена: 8000 мур-очков</span>
+      </button>
+
+      <button class="btn" id="btn-auto-100" onclick="buyUpgrade('auto100')">
+        <span class="btn-title">🏭 Кото-фабрика (+100 в сек)</span>
+        <span class="btn-desc" id="cost-auto100">Цена: 15000 мур-очков</span>
       </button>
     </div>
 
@@ -66,11 +81,14 @@
     <div class="cat-wrapper" id="click-area">
       <img id="cat-img" src="1.jpg" alt="Кот">
     </div>
- <div class="mobile-progress">
-      <div class="stat-label" id="mob-next-cat-label">До следующего кота: 100</div>
+  <div class="cat-progress-box">
+      <div class="stat-label" id="next-cat-label">До следующего кота: 100</div>
       <div class="progress-bar-bg">
-        <div id="mob-progress-fill"></div>
+        <div id="progress-fill"></div>
       </div>
+      <button class="buy-cat-btn" id="btn-next-cat" onclick="unlockNextCat()">
+        🐱 Открыть нового кота (100)
+      </button>
     </div>
   </div>
   <!-- Правое меню -->
@@ -98,10 +116,6 @@
     </div>
 
     <div class="progress-wrap">
-      <div class="stat-label" id="next-cat-label">До следующего кота: 100</div>
-      <div class="progress-bar-bg">
-        <div id="progress-fill"></div>
-      </div>
       <button class="reset-btn" onclick="resetGame()">Сбросить сохранение</button>
     </div>
   </div>
