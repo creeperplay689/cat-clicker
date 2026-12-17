@@ -135,6 +135,7 @@ h2 {
   gap: 8px;
   overflow-y: auto;
   padding-right: 6px;
+  padding-bottom: 14px;
 }
 
 /* Тонкий стильный скроллбар для меню */
