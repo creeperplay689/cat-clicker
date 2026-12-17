@@ -1,6 +1,8 @@
 * {
   box-sizing: border-box;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; /* Убирает синюю вспышку при тапе на телефоне */
   margin: 0;
   padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -239,6 +241,7 @@ h2 {
   max-height: 100%;
   border-radius: 24px;
   object-fit: contain;
+  pointer-events: none; /* Чтобы палец нажимал на зону клика, а не пытался выделить саму картинку */
   filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4));
   transition: transform 0.11s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
